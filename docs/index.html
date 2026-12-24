@@ -36,7 +36,7 @@
         <div class="feat"><span>✍️</span><b>Markdown + zengin metin</b><small>Nasıl istersen öyle</small></div>
         <div class="feat"><span>💾</span><b>Şifreli yedek</b><small>Dropbox · iCloud · Drive</small></div>
       </div>
-      <p class="landing-foot">Local-first · PWA · sıfır-bilgi</p>
+      <p class="landing-foot">Local-first · PWA · sıfır-bilgi<br>Sayfa açılışları çerezsiz sayılır. Notlar sayaca gönderilmez. <a href="https://pages-pulse.sercansolmaz.workers.dev/privacy" rel="noreferrer" target="_blank">Gizlilik</a></p>
     </div>
   </div>
 
@@ -256,5 +256,24 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
+<script>
+(() => {
+  if (location.origin !== 'https://sercansolmaz.github.io' ||
+      !location.pathname.startsWith('/Notex/') ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||
+      window.doNotTrack === '1' || navigator.onLine === false) return;
+  const count = () => {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', count);
+    fetch('https://pages-pulse.sercansolmaz.workers.dev/v/Notex', {
+      method: 'POST', mode: 'cors', credentials: 'omit',
+      referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
+    }).catch(() => {});
+  };
+  document.addEventListener('visibilitychange', count);
+  count();
+})();
+</script>
 </body>
+
 </html>
